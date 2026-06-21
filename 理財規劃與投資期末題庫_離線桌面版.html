@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>理財規劃與投資期末題庫｜離線桌面版</title>
+<style>
+:root{
+  --bg:#f7f3ea;
+  --paper:#fffaf0;
+  --ink:#211a12;
+  --muted:#7a6b5a;
+  --line:#eadcc8;
+  --brand:#c77821;
+  --brand2:#8b4a16;
+  --ok:#137a3a;
+  --bad:#b42318;
+  --blue:#2563eb;
+  --shadow:0 18px 40px rgba(81,45,12,.13);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255,195,99,.45), transparent 34rem),
+    radial-gradient(circle at 90% 8%, rgba(255,230,184,.7), transparent 28rem),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hero{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(16px);
+  background:rgba(247,243,234,.86);
+  border-bottom:1px solid rgba(234,220,200,.9);
+}
+.hero-inner{max-width:1180px;margin:auto;padding:18px 22px 16px}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,40px);margin:0;line-height:1.15;letter-spacing:.02em}
+.sub{color:var(--muted);margin:8px 0 0;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.pillbtn,.tab,.smallbtn,.option-btn{
+  border:1px solid var(--line);
+  background:rgba(255,250,240,.86);
+  color:var(--ink);
+  border-radius:999px;
+  padding:10px 14px;
+  box-shadow:0 4px 12px rgba(81,45,12,.06);
+  transition:.18s transform,.18s background,.18s border-color,.18s color;
+}
+.pillbtn:hover,.tab:hover,.smallbtn:hover,.option-btn:hover{transform:translateY(-1px);border-color:#d5bd9c}
+.pillbtn.primary,.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.controls{display:grid;grid-template-columns:1.4fr .7fr .7fr .55fr;gap:10px;margin-top:14px}
+.controls input,.controls select{
+  width:100%;border:1px solid var(--line);border-radius:16px;background:rgba(255,250,240,.92);padding:12px 14px;color:var(--ink);outline:none;
+}
+.controls input:focus,.controls select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(199,120,33,.12)}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 22px 70px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.stat{background:rgba(255,250,240,.82);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 8px 24px rgba(81,45,12,.07)}
+.stat .num{font-size:26px;font-weight:900;line-height:1.1}
+.stat .label{font-size:12px;color:var(--muted);margin-top:4px}
+.notice{background:#fff3d8;border:1px solid #f0d29a;border-radius:18px;padding:12px 14px;margin:0 0 18px;color:#5b370d}
+.grid{display:grid;gap:16px}
+.card{
+  background:rgba(255,250,240,.94);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 10px}
+.badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:5px 9px;background:#f1e2ca;color:#6a4317;border:1px solid #e4c9a5}
+.badge.type{background:#e9f0ff;color:#25438b;border-color:#cbdcff}
+.star{border:0;background:transparent;font-size:24px;line-height:1;padding:6px;border-radius:12px;color:#b28b52}
+.star.on{color:#d97706;text-shadow:0 2px 8px rgba(217,119,6,.23)}
+.q{font-size:19px;font-weight:900;letter-spacing:.01em;padding:0 20px 8px;white-space:pre-wrap}
+.options{display:grid;gap:10px;padding:4px 20px 18px}
+.option-btn{text-align:left;border-radius:16px;background:#fffdf8;display:flex;gap:10px;align-items:flex-start;box-shadow:none}
+.option-key{font-weight:900;min-width:30px;color:var(--brand2)}
+.option-btn.correct{border-color:rgba(19,122,58,.45);background:#eaf8ef;color:#0f5b2c}
+.option-btn.wrong{border-color:rgba(180,35,24,.5);background:#fff0ee;color:#8f1d14}
+.option-btn:disabled{cursor:default;transform:none;opacity:1}
+.answer-box{margin:0 20px 20px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:#fff7e8;display:none}
+.answer-box.show{display:block;animation:pop .18s ease-out}
+.answer-title{font-weight:900;margin-bottom:6px}
+.answer-title.ok{color:var(--ok)}
+.answer-title.bad{color:var(--bad)}
+.answer-line{white-space:pre-wrap}
+.explain{margin-top:10px;padding-top:10px;border-top:1px dashed #dec79f;color:#4d3b25;white-space:pre-wrap}
+.card-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 20px 20px}
+.smallbtn{font-size:13px;padding:8px 11px;box-shadow:none;background:#fffdf8}
+.smallbtn.warn{border-color:#efb0aa;color:var(--bad)}
+.smallbtn.ok{border-color:#a7d8b8;color:var(--ok)}
+.empty{text-align:center;padding:44px 18px;background:rgba(255,250,240,.8);border:1px dashed #d9c5a8;border-radius:24px;color:var(--muted)}
+.progressbar{height:8px;background:#eadcc8;border-radius:999px;overflow:hidden;margin-top:10px}
+.progressbar span{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#f0ae44);width:0%}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:900px){.controls{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}
+@media (max-width:560px){.hero-inner,.wrap{padding-left:14px;padding-right:14px}.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat:last-child{grid-column:auto}.card-head{align-items:flex-start}.q{font-size:17px}.actions{justify-content:flex-start}}
+@media print{.hero,.quick,.card-foot,.star{display:none!important}body{background:white}.wrap{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}.answer-box{display:block!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="topline">
+      <div>
+        <h1>理財規劃與投資期末題庫</h1>
+        <p class="sub">離線桌面版，全部資料都塞在這一個 HTML。終於不用跟 Google Sheets 吵架了，社會進步一毫米。</p>
+        <div class="progressbar" aria-label="作答進度"><span id="progressFill"></span></div>
+      </div>
+      <div class="actions">
+        <button class="pillbtn primary" id="shuffleBtn">隨機排序</button>
+        <button class="pillbtn" id="resetBtn">清除紀錄</button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="模式切換">
+      <button class="tab active" data-mode="practice">練習作答</button>
+      <button class="tab" data-mode="answer">直接看答案</button>
+      <button class="tab" data-mode="wrong">錯題複習</button>
+      <button class="tab" data-mode="fav">收藏題型</button>
+    </nav>
+    <section class="controls" aria-label="搜尋與篩選">
+      <input id="searchInput" placeholder="搜尋題目、答案、關鍵字，例如 ETF、本益比、融資">
+      <select id="categorySelect"><option value="all">全部類別</option></select>
+      <select id="typeSelect"><option value="all">全部題型</option><option value="choice">選擇題</option><option value="qa">問答題</option></select>
+      <select id="statusSelect"><option value="all">全部狀態</option><option value="unanswered">未作答</option><option value="correct">答對</option><option value="wrong">答錯</option></select>
+    </section>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats" aria-label="統計">
+    <div class="stat"><div class="num" id="totalNum">0</div><div class="label">目前顯示</div></div>
+    <div class="stat"><div class="num" id="answeredNum">0</div><div class="label">已作答</div></div>
+    <div class="stat"><div class="num" id="correctNum">0</div><div class="label">答對</div></div>
+    <div class="stat"><div class="num" id="wrongNum">0</div><div class="label">錯題</div></div>
+    <div class="stat"><div class="num" id="favNum">0</div><div class="label">收藏</div></div>
+  </section>
+  <div class="notice" id="modeNotice">練習作答：選擇題點選答案後會直接判斷，答錯會顯示正確答案與解析。問答題不做選擇，直接看答案。</div>
+  <div class="quick">
+    <button class="smallbtn" id="showAllAnswersBtn">本頁全部展開答案</button>
+    <button class="smallbtn" id="hideAllAnswersBtn">本頁收合答案</button>
+    <button class="smallbtn ok" id="removeCorrectWrongBtn">把已答對的移出錯題</button>
+  </div>
+  <section id="list" class="grid"></section>
+</main>
+<script>
+const QUESTION_DATA = [{"id": 1, "category": "股票", "type": "qa", "question": "股票下單價格的委託方式?", "options": [], "answerKey": "", "answerText": "市價委託和限價委託", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n市價委託和限價委託"}, {"id": 2, "category": "股票", "type": "qa", "question": "買賣股票有什麼成本要負擔? 並說明稅率與費率", "options": [], "answerKey": "", "answerText": "手續費 千分之一點四二五，買賣均要付；\n證券交易稅千分之三；ETF 證交稅千分之一，賣出時付", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n手續費 千分之一點四二五，買賣均要付；\n證券交易稅千分之三；ETF 證交稅千分之一，賣出時付"}, {"id": 3, "category": "股票", "type": "qa", "question": "什麼是信用交易? 股價行情如何時會操作信用交易?", "options": [], "answerKey": "", "answerText": "包含融資和融券，\n預期未來股價上漲時會使用融資買進，借錢買入股票；出場時融資賣出\n預期未來股價下跌時會使用融券賣出，借股票賣出；出場時融券賣出", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n包含融資和融券，\n預期未來股價上漲時會使用融資買進，借錢買入股票；出場時融資賣出\n預期未來股價下跌時會使用融券賣出，借股票賣出；出場時融券賣出"}, {"id": 4, "category": "股票", "type": "choice", "question": "台灣的興櫃市場是何種股票可以合法流通的市場", "options": [{"key": "A", "text": "上市"}, {"key": "B", "text": "上櫃"}, {"key": "C", "text": "上市與上櫃"}, {"key": "D", "text": "未上市與未上櫃股票"}], "answerKey": "D", "answerText": "未上市與未上櫃股票", "explanation": "本題考的是「台灣的興櫃市場是何種股票可以合法流通的市場」。題庫標示正解為（D）未上市與未上櫃股票。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 5, "category": "股票", "type": "choice", "question": "臺灣證券交易所上市股票買賣，多少股以下的交易是屬零股買賣？", "options": [{"key": "A", "text": "999股"}, {"key": "B", "text": "99股"}, {"key": "C", "text": "9股"}, {"key": "D", "text": "1股"}], "answerKey": "A", "answerText": "999股", "explanation": "本題考的是「臺灣證券交易所上市股票買賣，多少股以下的交易是屬零股買賣」。題庫標示正解為（A）999股。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 6, "category": "股票", "type": "choice", "question": "所謂股票漲跌幅價格限制是指：", "options": [{"key": "A", "text": "當日開盤價的上、下7％範圍成交"}, {"key": "B", "text": "前一日收盤價的上、下7％範圍成交"}, {"key": "C", "text": "前一日收盤價的上、下10％範圍成交"}, {"key": "D", "text": "上一盤成交價的上、下10％範圍成交"}], "answerKey": "C", "answerText": "前一日收盤價的上、下10％範圍成交", "explanation": "本題考的是「所謂股票漲跌幅價格限制是指」。題庫標示正解為（C）前一日收盤價的上、下10％範圍成交。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 7, "category": "股票", "type": "choice", "question": "國內股票市場的證券交易成本包括：", "options": [{"key": "A", "text": "交易稅及證所稅"}, {"key": "B", "text": "手續費及證所稅"}, {"key": "C", "text": "手續費及交易稅"}, {"key": "D", "text": "手續費、交易稅及證所稅"}], "answerKey": "D", "answerText": "手續費、交易稅及證所稅", "explanation": "本題考的是「國內股票市場的證券交易成本包括」。題庫標示正解為（D）手續費、交易稅及證所稅。\n記憶法：手續費通常買賣都會遇到；證券交易稅重點看賣出端與稅率。"}, {"id": 8, "category": "股票", "type": "choice", "question": "國內股票市場證券交易手續費收取的對象為：", "options": [{"key": "A", "text": "僅就買方收取"}, {"key": "B", "text": "僅就賣方收取"}, {"key": "C", "text": "買進、賣出雙方均收取"}, {"key": "D", "text": "買進、賣出雙方均不須收取"}], "answerKey": "C", "answerText": "買進、賣出雙方均收取", "explanation": "本題考的是「國內股票市場證券交易手續費收取的對象為」。題庫標示正解為（C）買進、賣出雙方均收取。\n記憶法：手續費通常買賣都會遇到；證券交易稅重點看賣出端與稅率。"}, {"id": 9, "category": "股票", "type": "choice", "question": "買賣股票之手續費上限為：", "options": [{"key": "A", "text": "免稅"}, {"key": "B", "text": "千分之一"}, {"key": "C", "text": "千分之一點四二五"}, {"key": "D", "text": "千分之三"}], "answerKey": "C", "answerText": "千分之一點四二五", "explanation": "本題考的是「買賣股票之手續費上限為」。題庫標示正解為（C）千分之一點四二五。\n記憶法：手續費通常買賣都會遇到；證券交易稅重點看賣出端與稅率。"}, {"id": 10, "category": "股票", "type": "choice", "question": "目前證券交易稅為：", "options": [{"key": "A", "text": "買賣雙方共同負擔"}, {"key": "B", "text": "買方負擔"}, {"key": "C", "text": "賣方負擔 獲利者才負擔"}], "answerKey": "C", "answerText": "賣方負擔 獲利者才負擔", "explanation": "本題考的是「目前證券交易稅為」。題庫標示正解為（C）賣方負擔 獲利者才負擔。\n記憶法：手續費通常買賣都會遇到；證券交易稅重點看賣出端與稅率。"}, {"id": 11, "category": "股票", "type": "choice", "question": "賣出股票須繳交證券交易稅，稅率為千分之", "options": [{"key": "A", "text": "三"}, {"key": "B", "text": "二"}, {"key": "C", "text": "一"}, {"key": "D", "text": "一點四二五"}], "answerKey": "A", "answerText": "三", "explanation": "本題考的是「賣出股票須繳交證券交易稅，稅率為千分之」。題庫標示正解為（A）三。\n記憶法：手續費通常買賣都會遇到；證券交易稅重點看賣出端與稅率。"}, {"id": 12, "category": "股票", "type": "choice", "question": "投資人在集中市場下單委託時，限採：", "options": [{"key": "A", "text": "市價委託"}, {"key": "B", "text": "限價委託"}, {"key": "C", "text": "停損委託"}, {"key": "D", "text": "市價及限價委託"}], "answerKey": "D", "answerText": "市價及限價委託", "explanation": "本題考的是「投資人在集中市場下單委託時，限採」。題庫標示正解為（D）市價及限價委託。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 13, "category": "股票", "type": "choice", "question": "證券商接受股票委託買賣之委託書，如未特別約定有效期限者，以：", "options": [{"key": "A", "text": "當日有效"}, {"key": "B", "text": "隔日有效"}, {"key": "C", "text": "三日內有效"}, {"key": "D", "text": "一週內有效"}], "answerKey": "A", "answerText": "當日有效", "explanation": "本題考的是「證券商接受股票委託買賣之委託書，如未特別約定有效期限者，以」。題庫標示正解為（A）當日有效。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 14, "category": "股票", "type": "choice", "question": "集中市場開盤後的撮合原則為：", "options": [{"key": "A", "text": "時間優先，其次為價格優先"}, {"key": "B", "text": "價格優先，其次為數量多者優先"}, {"key": "C", "text": "價格優先，其次為時間優先"}, {"key": "D", "text": "時間優先，其次為數量多者優先"}], "answerKey": "C", "answerText": "價格優先，其次為時間優先", "explanation": "本題考的是「集中市場開盤後的撮合原則為」。題庫標示正解為（C）價格優先，其次為時間優先。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 15, "category": "股票", "type": "choice", "question": "盤後定價交易係指每日收盤後，有價證券依照上午集中交易市場何種價格進行定價交易的方式?", "options": [{"key": "A", "text": "開盤價"}, {"key": "B", "text": "收盤價"}, {"key": "C", "text": "平盤價"}, {"key": "D", "text": "平均價"}], "answerKey": "B", "answerText": "收盤價", "explanation": "本題考的是「盤後定價交易係指每日收盤後，有價證券依照上午集中交易市場何種價格進行定價交易的方式」。題庫標示正解為（B）收盤價。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 16, "category": "股票", "type": "choice", "question": "投資人何時會操作融資?", "options": [{"key": "A", "text": "預測股票上漲"}, {"key": "B", "text": "預測股票下跌"}, {"key": "C", "text": "預測盤整"}, {"key": "D", "text": "以上皆是"}], "answerKey": "A", "answerText": "預測股票上漲", "explanation": "本題考的是「投資人何時會操作融資」。題庫標示正解為（A）預測股票上漲。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。"}, {"id": 17, "category": "股票", "type": "choice", "question": "投資人何時會操作融券?", "options": [{"key": "A", "text": "預測股票上漲"}, {"key": "B", "text": "預測股票下跌"}, {"key": "C", "text": "預測盤整"}, {"key": "D", "text": "以上皆是"}], "answerKey": "B", "answerText": "預測股票下跌", "explanation": "本題考的是「投資人何時會操作融券」。題庫標示正解為（B）預測股票下跌。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。"}, {"id": 18, "category": "股票", "type": "choice", "question": "投資人何時會操作融資?", "options": [{"key": "A", "text": "預測股票上漲"}, {"key": "B", "text": "錢不夠投資"}, {"key": "C", "text": "運用財務槓桿"}, {"key": "D", "text": "以上皆是"}], "answerKey": "D", "answerText": "以上皆是", "explanation": "本題考的是「投資人何時會操作融資」。題庫標示正解為（D）以上皆是。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。"}, {"id": 19, "category": "股票", "type": "choice", "question": "現行上市股票最高融資比率為：", "options": [{"key": "A", "text": "百分之三十"}, {"key": "B", "text": "百分之四十"}, {"key": "C", "text": "百分之五十"}, {"key": "D", "text": "百分之六十"}], "answerKey": "D", "answerText": "百分之六十", "explanation": "本題考的是「現行上市股票最高融資比率為」。題庫標示正解為（D）百分之六十。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。"}, {"id": 20, "category": "股票", "type": "choice", "question": "目前上市股票的融券保證金為", "options": [{"key": "A", "text": "九成"}, {"key": "B", "text": "六成"}, {"key": "C", "text": "七成"}, {"key": "D", "text": "八成"}], "answerKey": "A", "answerText": "九成", "explanation": "本題考的是「目前上市股票的融券保證金為」。題庫標示正解為（A）九成。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。"}, {"id": 21, "category": "股票", "type": "choice", "question": "融資買進如何平掉部位?", "options": [{"key": "A", "text": "融券賣出"}, {"key": "B", "text": "融資賣出"}, {"key": "C", "text": "普通賣出"}, {"key": "D", "text": "融券買進"}], "answerKey": "C", "answerText": "普通賣出", "explanation": "本題考的是「融資買進如何平掉部位」。題庫標示正解為（C）普通賣出。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。\n注意：本題依原題庫標示整理為（C）。若老師課堂版本有修正，以老師題庫為準。"}, {"id": 22, "category": "股票", "type": "choice", "question": "融券賣出如何平掉部位?", "options": [{"key": "A", "text": "融券賣出"}, {"key": "B", "text": "融資買入"}, {"key": "C", "text": "普通賣出"}, {"key": "D", "text": "融券買進"}], "answerKey": "B", "answerText": "融資買入", "explanation": "本題考的是「融券賣出如何平掉部位」。題庫標示正解為（B）融資買入。\n記憶法：看多常連到融資；看空常連到融券。題庫的平倉題請優先背題庫標示答案。\n注意：本題依原題庫標示整理為（B）。若老師課堂版本有修正，以老師題庫為準。"}, {"id": 23, "category": "股票", "type": "choice", "question": "投資人在同一天內買進又賣出同一種股票，此種交易稱為", "options": [{"key": "A", "text": "當日沖銷"}, {"key": "B", "text": "次日交割"}, {"key": "C", "text": "當日過戶"}, {"key": "D", "text": "違約交割"}, {"key": "E", "text": "融資"}], "answerKey": "A", "answerText": "當日沖銷", "explanation": "本題考的是「投資人在同一天內買進又賣出同一種股票，此種交易稱為」。題庫標示正解為（A）當日沖銷。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 24, "category": "股票", "type": "choice", "question": "外國企業來臺灣以存託憑證方式籌措資金，稱之發行：", "options": [{"key": "A", "text": "美國存託憑證(ADR)"}, {"key": "B", "text": "臺灣存託憑證(TDR)"}, {"key": "C", "text": "全球存託憑證(GDR)"}, {"key": "D", "text": "歐洲可轉換公司債(ECB)"}], "answerKey": "B", "answerText": "臺灣存託憑證(TDR)", "explanation": "本題考的是「外國企業來臺灣以存託憑證方式籌措資金，稱之發行」。題庫標示正解為（B）臺灣存託憑證(TDR)。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 25, "category": "股票", "type": "choice", "question": "臺灣企業赴美國以存託憑證方式籌措資金，稱之發行：", "options": [{"key": "A", "text": "臺灣存託憑證(TDR)"}, {"key": "B", "text": "美國存託憑證(ADR)"}, {"key": "C", "text": "歐洲可轉換公司債(ECB)"}, {"key": "D", "text": "浮動利率債券(FRN)"}], "answerKey": "B", "answerText": "美國存託憑證(ADR)", "explanation": "本題考的是「臺灣企業赴美國以存託憑證方式籌措資金，稱之發行」。題庫標示正解為（B）美國存託憑證(ADR)。\n記憶法：先抓題目關鍵字，再把它和正確選項配成一組背。"}, {"id": 26, "category": "股票", "type": "choice", "question": "股票的本益比係指：", "options": [{"key": "A", "text": "股價/每股盈餘"}, {"key": "B", "text": "每股盈餘/股價"}, {"key": "C", "text": "股價/每股股利"}, {"key": "D", "text": "股價/每股淨值"}], "answerKey": "A", "answerText": "股價/每股盈餘", "explanation": "本題考的是「股票的本益比係指」。題庫標示正解為（A）股價/每股盈餘。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 27, "category": "股票", "type": "choice", "question": "一般而言 ，本益比是指:", "options": [{"key": "A", "text": "股價對每股稅後盈餘比"}, {"key": "B", "text": "股價對每股營收比"}, {"key": "C", "text": "股價對每股權益比"}, {"key": "D", "text": "股價對每股支出比"}], "answerKey": "A", "answerText": "股價對每股稅後盈餘比", "explanation": "本題考的是「，本益比是指」。題庫標示正解為（A）股價對每股稅後盈餘比。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 28, "category": "股票", "type": "choice", "question": "一般而言 ，公司之EPS 是指什麼?", "options": [{"key": "A", "text": "每股營收"}, {"key": "B", "text": "每股稅後盈餘"}, {"key": "C", "text": "每股營業支出"}, {"key": "D", "text": "以上皆非"}], "answerKey": "B", "answerText": "每股稅後盈餘", "explanation": "本題考的是「，公司之EPS 是指什麼」。題庫標示正解為（B）每股稅後盈餘。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 29, "category": "股票", "type": "choice", "question": "某公司89 年度每股市價為150 元，每股盈餘為15 元，每股淨值為10 元，則本益比應為：", "options": [{"key": "A", "text": "20"}, {"key": "B", "text": "15"}, {"key": "C", "text": "10"}, {"key": "D", "text": "5"}], "answerKey": "C", "answerText": "10", "explanation": "本題考的是「某公司89 年度每股市價為150 元，每股盈餘為15 元，每股淨值為10 元，則本益比應為」。題庫標示正解為（C）10。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 30, "category": "股票", "type": "choice", "question": "以股票之每股現金股利除以每股市價，稱為：", "options": [{"key": "A", "text": "盈餘價格比"}, {"key": "B", "text": "股利支付率"}, {"key": "C", "text": "股息殖利率"}, {"key": "D", "text": "本益比"}], "answerKey": "C", "answerText": "股息殖利率", "explanation": "本題考的是「以股票之每股現金股利除以每股市價，稱為」。題庫標示正解為（C）股息殖利率。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 31, "category": "股票", "type": "choice", "question": "以證券市場上之成交量、價格，運用圖表、數據等分析工具來分析股價走勢是為", "options": [{"key": "A", "text": "技術分析"}, {"key": "B", "text": "基本分析"}, {"key": "C", "text": "經濟分析"}, {"key": "D", "text": "產業分析。"}], "answerKey": "A", "answerText": "技術分析", "explanation": "本題考的是「以證券市場上之成交量、價格，運用圖表、數據等分析工具來分析股價走勢是為」。題庫標示正解為（A）技術分析。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 32, "category": "股票", "type": "choice", "question": "請問在技術分析紅體線指的是下列哪一項？", "options": [{"key": "A", "text": "收盤價＝開盤價"}, {"key": "B", "text": "收盤價＞開盤價"}, {"key": "C", "text": "收盤價＜開盤價"}, {"key": "D", "text": "收盤價＝最高價"}], "answerKey": "B", "answerText": "收盤價＞開盤價", "explanation": "本題考的是「在技術分析紅體線指的是下列哪一項」。題庫標示正解為（B）收盤價＞開盤價。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 33, "category": "股票", "type": "choice", "question": "K 線描繪某一期間（如日、週、月等）內的何種股價？", "options": [{"key": "A", "text": "僅收盤價和平均價"}, {"key": "B", "text": "僅開盤價及收盤價"}, {"key": "C", "text": "僅最高價、最低價及平均價"}, {"key": "D", "text": "開盤價、收盤價、最高價、最低價"}], "answerKey": "D", "answerText": "開盤價、收盤價、最高價、最低價", "explanation": "本題考的是「K 線描繪某一期間（如日、週、月等）內的何種股價」。題庫標示正解為（D）開盤價、收盤價、最高價、最低價。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 34, "category": "股票", "type": "choice", "question": "請問在技術分析K 線指的上影線最上端之股價是？", "options": [{"key": "A", "text": "最高價"}, {"key": "B", "text": "最低價"}, {"key": "C", "text": "收盤價"}, {"key": "D", "text": "開盤價"}], "answerKey": "A", "answerText": "最高價", "explanation": "本題考的是「在技術分析K 線指的上影線最上端之股價是」。題庫標示正解為（A）最高價。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 35, "category": "股票", "type": "choice", "question": "6 日RSI 中，下列何值屬於超賣區？", "options": [{"key": "A", "text": "120"}, {"key": "B", "text": "80"}, {"key": "C", "text": "10"}, {"key": "D", "text": "-10。"}], "answerKey": "C", "answerText": "10", "explanation": "本題考的是「6 日RSI 中，下列何值屬於超賣區」。題庫標示正解為（C）10。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 36, "category": "股票", "type": "choice", "question": "一般而言，當 RSI 大於多少時為超買訊號？", "options": [{"key": "A", "text": "30"}, {"key": "B", "text": "60"}, {"key": "C", "text": "20"}, {"key": "D", "text": "80債券"}], "answerKey": "D", "answerText": "80債券", "explanation": "本題考的是「當 RSI 大於多少時為超買訊號」。題庫標示正解為（D）80債券。\n記憶法：技術分析看價格與成交量；K 線看開高低收；RSI 常用來判斷超買或超賣。"}, {"id": 37, "category": "債券", "type": "choice", "question": "以下何者是債券投資需面臨的風險？", "options": [{"key": "A", "text": "違約風險"}, {"key": "B", "text": "購買力風險"}, {"key": "C", "text": "利率風險"}, {"key": "D", "text": "以上皆是"}], "answerKey": "D", "answerText": "以上皆是", "explanation": "本題考的是「以下何者是債券投資需面臨的風險」。題庫標示正解為（D）以上皆是。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 38, "category": "債券", "type": "choice", "question": "一般而言，信用評等低的債券殖利率比信用評等高的債券殖利率：", "options": [{"key": "A", "text": "高"}, {"key": "B", "text": "低"}, {"key": "C", "text": "相同"}, {"key": "D", "text": "無法判定"}], "answerKey": "A", "answerText": "高", "explanation": "本題考的是「信用評等低的債券殖利率比信用評等高的債券殖利率」。題庫標示正解為（A）高。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 39, "category": "債券", "type": "choice", "question": "短期債券的利率風險較長期債券的利率風險為：", "options": [{"key": "A", "text": "高"}, {"key": "B", "text": "低"}, {"key": "C", "text": "相同"}, {"key": "D", "text": "不一定"}], "answerKey": "B", "answerText": "低", "explanation": "本題考的是「短期債券的利率風險較長期債券的利率風險為」。題庫標示正解為（B）低。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 40, "category": "債券", "type": "choice", "question": "公司債的市場價格主要受下列何者影響？", "options": [{"key": "A", "text": "市場利率"}, {"key": "B", "text": "票面利率"}, {"key": "C", "text": "央行貼現率"}, {"key": "D", "text": "一年期定存利率"}], "answerKey": "A", "answerText": "市場利率", "explanation": "本題考的是「公司債的市場價格主要受影響」。題庫標示正解為（A）市場利率。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 41, "category": "債券", "type": "choice", "question": "公司債的持有人為公司的：", "options": [{"key": "A", "text": "債權人"}, {"key": "B", "text": "股東"}, {"key": "C", "text": "董事"}, {"key": "D", "text": "經理人"}], "answerKey": "A", "answerText": "債權人", "explanation": "本題考的是「公司債的持有人為公司的」。題庫標示正解為（A）債權人。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 42, "category": "債券", "type": "choice", "question": "債券價格與市場利率常作", "options": [{"key": "A", "text": "同方向變動"}, {"key": "B", "text": "反方向變動"}, {"key": "C", "text": "有時同向有時反向變動"}, {"key": "D", "text": "沒有直接影響"}], "answerKey": "B", "answerText": "反方向變動", "explanation": "本題考的是「債券價格與市場利率常作」。題庫標示正解為（B）反方向變動。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 43, "category": "債券", "type": "choice", "question": "下列何者對「垃圾債券」的敘述為真？", "options": [{"key": "A", "text": "預期報酬低的債券"}, {"key": "B", "text": "屬於投資等級的債券"}, {"key": "C", "text": "高風險、高殖利率之債券"}, {"key": "D", "text": "高品質的債券"}], "answerKey": "C", "answerText": "高風險、高殖利率之債券", "explanation": "本題考的是「對「垃圾債券」的敘述為真」。題庫標示正解為（C）高風險、高殖利率之債券。\n記憶法：本益比是股價除以每股盈餘；EPS 是每股稅後盈餘；殖利率則與股利和市價有關。"}, {"id": 44, "category": "債券", "type": "choice", "question": "在標準普爾(Standard & Poor’s)的評等中，那一評等等級以上的債券為投資等級？", "options": [{"key": "A", "text": "BB"}, {"key": "B", "text": "BBB"}, {"key": "C", "text": "A"}, {"key": "D", "text": "AA"}], "answerKey": "B", "answerText": "BBB", "explanation": "本題考的是「在標準普爾(Standard & Poor’s)的評等中，那一評等等級以上的債券為投資等級」。題庫標示正解為（B）BBB。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 45, "category": "債券", "type": "choice", "question": "下列何種金融工具的利率風險最高？", "options": [{"key": "A", "text": "短期公債"}, {"key": "B", "text": "國庫券"}, {"key": "C", "text": "長期公債"}, {"key": "D", "text": "商業本票"}], "answerKey": "C", "answerText": "長期公債", "explanation": "本題考的是「下列何種金融工具的利率風險最高」。題庫標示正解為（C）長期公債。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 46, "category": "債券", "type": "choice", "question": "利率之1 個基本點(basis point)等於？", "options": [{"key": "A", "text": "0.001%"}, {"key": "B", "text": "0.01%"}, {"key": "C", "text": "0.1%"}, {"key": "D", "text": "1%"}], "answerKey": "B", "answerText": "0.01%", "explanation": "本題考的是「利率之1 個基本點(basis point)等於」。題庫標示正解為（B）0.01%。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 47, "category": "債券", "type": "choice", "question": "利率之一碼為：", "options": [{"key": "A", "text": "0.25%"}, {"key": "B", "text": "0.5%"}, {"key": "C", "text": "1%"}, {"key": "D", "text": "5%共同基金"}], "answerKey": "A", "answerText": "0.25%", "explanation": "本題考的是「利率之一碼為」。題庫標示正解為（A）0.25%。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 48, "category": "共同基金", "type": "choice", "question": "下列何者不是投資人投資共同基金的主要獲利來源？", "options": [{"key": "A", "text": "資本利得"}, {"key": "B", "text": "利息收益"}, {"key": "C", "text": "權利金收入"}, {"key": "D", "text": "股利收入"}], "answerKey": "C", "answerText": "權利金收入", "explanation": "本題考的是「不是投資人投資共同基金的主要獲利來源」。題庫標示正解為（C）權利金收入。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 49, "category": "共同基金", "type": "choice", "question": "投資共同基金的好處，下列何者為非？", "options": [{"key": "A", "text": "分散投資風險"}, {"key": "B", "text": "專業機構管理"}, {"key": "C", "text": "基金經理人保證獲利"}, {"key": "D", "text": "具有良好的流通性"}], "answerKey": "C", "answerText": "基金經理人保證獲利", "explanation": "本題考的是「投資共同基金的好處，為非」。題庫標示正解為（C）基金經理人保證獲利。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 50, "category": "共同基金", "type": "choice", "question": "在台灣下列有關開放型共同基金的敘述，何者錯誤？", "options": [{"key": "A", "text": "提供投資人一保證的報酬率"}, {"key": "B", "text": "提供投資人進行較佳的分散投資"}, {"key": "C", "text": "投資人可依淨資產價值贖回"}, {"key": "D", "text": "投資人可依淨資產價值買進"}], "answerKey": "A", "answerText": "提供投資人一保證的報酬率", "explanation": "本題考的是「在台灣下列有關開放型共同基金的敘述，何者錯誤」。題庫標示正解為（A）提供投資人一保證的報酬率。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 51, "category": "共同基金", "type": "choice", "question": "國內共同基金憑證的持有人稱之為：", "options": [{"key": "A", "text": "委託人"}, {"key": "B", "text": "股東"}, {"key": "C", "text": "合夥人"}, {"key": "D", "text": "受益人"}], "answerKey": "D", "answerText": "受益人", "explanation": "本題考的是「國內共同基金憑證的持有人稱之為」。題庫標示正解為（D）受益人。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 52, "category": "共同基金", "type": "choice", "question": "信託基金又稱為", "options": [{"key": "A", "text": "共同基金"}, {"key": "B", "text": "互託基金"}, {"key": "C", "text": "金融憑證"}, {"key": "D", "text": "代銷憑證"}], "answerKey": "A", "answerText": "共同基金", "explanation": "本題考的是「信託基金又稱為」。題庫標示正解為（A）共同基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 53, "category": "共同基金", "type": "choice", "question": "下列何者屬貨幣基金之主要投資標的？", "options": [{"key": "A", "text": "受益憑證"}, {"key": "B", "text": "股票"}, {"key": "C", "text": "長期債券"}, {"key": "D", "text": "短期票券"}], "answerKey": "D", "answerText": "短期票券", "explanation": "本題考的是「屬貨幣基金之主要投資標的」。題庫標示正解為（D）短期票券。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 54, "category": "共同基金", "type": "choice", "question": "基金總投資的市場價值減去總費用，再除以總發行單位，稱之為：", "options": [{"key": "A", "text": "溢價部份"}, {"key": "B", "text": "折價部份"}, {"key": "C", "text": "淨資產價值"}, {"key": "D", "text": "單位市價"}], "answerKey": "C", "answerText": "淨資產價值", "explanation": "本題考的是「基金總投資的市場價值減去總費用，再除以總發行單位，稱之為」。題庫標示正解為（C）淨資產價值。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 55, "category": "共同基金", "type": "choice", "question": "開放型基金之贖回價格依何方式決定？", "options": [{"key": "A", "text": "市價"}, {"key": "B", "text": "按起始投資成本加上特定成數計算"}, {"key": "C", "text": "按資產成本計算"}, {"key": "D", "text": "按淨資產價值計算"}], "answerKey": "D", "answerText": "按淨資產價值計算", "explanation": "本題考的是「開放型基金之贖回價格依何方式決定」。題庫標示正解為（D）按淨資產價值計算。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 56, "category": "共同基金", "type": "choice", "question": "若一支上市掛牌的基金，現在淨值與市價分別為15 元與16 元，則此基金目前為：", "options": [{"key": "A", "text": "折價"}, {"key": "B", "text": "溢價"}, {"key": "C", "text": "價格過高"}, {"key": "D", "text": "不可能，二者價值不可偏離太多"}], "answerKey": "B", "answerText": "溢價", "explanation": "本題考的是「若一支上市掛牌的基金，現在淨值與市價分別為15 元與16 元，則此基金目前為」。題庫標示正解為（B）溢價。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 57, "category": "共同基金", "type": "choice", "question": "允許投資人隨時依基金淨值請求贖回的是", "options": [{"key": "A", "text": "封閉型基金"}, {"key": "B", "text": "開放型基金"}, {"key": "C", "text": "股票型基金"}, {"key": "D", "text": "債券型基金"}], "answerKey": "B", "answerText": "開放型基金", "explanation": "本題考的是「允許投資人隨時依基金淨值請求贖回的是」。題庫標示正解為（B）開放型基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 58, "category": "共同基金", "type": "choice", "question": "下列何者負責基金的主要投資決策？", "options": [{"key": "A", "text": "基金經理公司"}, {"key": "B", "text": "基金保管銀行"}, {"key": "C", "text": "基金經理人"}, {"key": "D", "text": "基金銷售人員"}], "answerKey": "C", "answerText": "基金經理人", "explanation": "本題考的是「負責基金的主要投資決策」。題庫標示正解為（C）基金經理人。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 59, "category": "共同基金", "type": "choice", "question": "老年人較適合投資下列那一種資產：", "options": [{"key": "A", "text": "股票"}, {"key": "B", "text": "定存"}, {"key": "C", "text": "認購權證"}, {"key": "D", "text": "期貨"}], "answerKey": "B", "answerText": "定存", "explanation": "本題考的是「老年人較適合投資下列那一種資產」。題庫標示正解為（B）定存。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 60, "category": "共同基金", "type": "choice", "question": "年輕人較適合投資下列那一種資產：", "options": [{"key": "A", "text": "高成長基金"}, {"key": "B", "text": "定存"}, {"key": "C", "text": "票券"}, {"key": "D", "text": "公債"}], "answerKey": "A", "answerText": "高成長基金", "explanation": "本題考的是「年輕人較適合投資下列那一種資產」。題庫標示正解為（A）高成長基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 61, "category": "共同基金", "type": "choice", "question": "下列那一種股票屬於較積極型投資人所投資的：", "options": [{"key": "A", "text": "指數型基金"}, {"key": "B", "text": "成長型股票"}, {"key": "C", "text": "價值型股票"}, {"key": "D", "text": "低本益比股票"}], "answerKey": "B", "answerText": "成長型股票", "explanation": "本題考的是「下列那一種股票屬於較積極型投資人所投資的」。題庫標示正解為（B）成長型股票。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 62, "category": "共同基金", "type": "choice", "question": "下列那一種股票較屬於保守型投資人所投資的：", "options": [{"key": "A", "text": "積極成長型股票"}, {"key": "B", "text": "價值型股票"}, {"key": "C", "text": "小型股"}, {"key": "D", "text": "高本益比股票"}], "answerKey": "B", "answerText": "價值型股票", "explanation": "本題考的是「下列那一種股票較屬於保守型投資人所投資的」。題庫標示正解為（B）價值型股票。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 63, "category": "共同基金", "type": "choice", "question": "採定期定額投資共同基金時，下列敘述何者正確？I. 當淨值愈高時，可購得之基金單位數愈多；II.當淨值愈高時，可購得之基金單位數愈少；III.當股價下跌時，可購得之基金單位數愈多；IV.當股價下跌時，可購得之基金單位數愈少", "options": [{"key": "A", "text": "I、III 對"}, {"key": "B", "text": "II、III 對"}, {"key": "C", "text": "I、IV 對"}, {"key": "D", "text": "II、IV 對"}], "answerKey": "B", "answerText": "II、III 對", "explanation": "本題考的是「採定期定額投資共同基金時，下列敘述何者正確？I. 當淨值愈高時，可購得之基金單位數愈多；II.當淨值愈高時，可購得之基金單位數愈少；III.當股價下跌時，可購得之基金單位數愈多；IV.當股價下跌時，可購得之基金單位數愈少」。題庫標示正解為（B）II、III 對。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 64, "category": "共同基金", "type": "choice", "question": "定期定額投資開放式基金", "options": [{"key": "A", "text": "應該短線高出低進"}, {"key": "B", "text": "不適合沒有時間看盤的投資人"}, {"key": "C", "text": "不適合長期投資"}, {"key": "D", "text": "認為基金淨值早晚會漲超過定期定額投資的平均成本"}], "answerKey": "D", "answerText": "認為基金淨值早晚會漲超過定期定額投資的平均成本", "explanation": "本題考的是「定期定額投資開放式基金」。題庫標示正解為（D）認為基金淨值早晚會漲超過定期定額投資的平均成本。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 65, "category": "共同基金", "type": "choice", "question": "下列何者非債券型基金的投資標的", "options": [{"key": "A", "text": "股票"}, {"key": "B", "text": "金融債券"}, {"key": "C", "text": "短期票券"}, {"key": "D", "text": "公司債"}], "answerKey": "A", "answerText": "股票", "explanation": "本題考的是「非債券型基金的投資標的」。題庫標示正解為（A）股票。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 66, "category": "共同基金", "type": "choice", "question": "以投資目的區分，下列何種基金在於追求穩定的收益？", "options": [{"key": "A", "text": "成長型基金"}, {"key": "B", "text": "指數型基金"}, {"key": "C", "text": "收益型基金"}, {"key": "D", "text": "產業型基金"}], "answerKey": "C", "answerText": "收益型基金", "explanation": "本題考的是「以投資目的區分，下列何種基金在於追求穩定的收益」。題庫標示正解為（C）收益型基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 67, "category": "共同基金", "type": "choice", "question": "下列何種共同基金的風險較高？", "options": [{"key": "A", "text": "成長型基金"}, {"key": "B", "text": "收益型基金"}, {"key": "C", "text": "債券型基金"}, {"key": "D", "text": "股價指數型基金"}], "answerKey": "A", "answerText": "成長型基金", "explanation": "本題考的是「下列何種共同基金的風險較高」。題庫標示正解為（A）成長型基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 68, "category": "共同基金", "type": "choice", "question": "下列哪一種基金的風險最低？", "options": [{"key": "A", "text": "股價指數型基金"}, {"key": "B", "text": "期貨基金"}, {"key": "C", "text": "貨幣市場基金"}, {"key": "D", "text": "平衡型基金"}], "answerKey": "C", "answerText": "貨幣市場基金", "explanation": "本題考的是「下列哪一種基金的風險最低」。題庫標示正解為（C）貨幣市場基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 69, "category": "共同基金", "type": "choice", "question": "指數型基金是投資一籃子股票，其投資目標是", "options": [{"key": "A", "text": "打敗指數"}, {"key": "B", "text": "釘住指數報酬率"}, {"key": "C", "text": "求穩定之收益"}, {"key": "D", "text": "追求高報酬"}], "answerKey": "B", "answerText": "釘住指數報酬率", "explanation": "本題考的是「指數型基金是投資一籃子股票，其投資目標是」。題庫標示正解為（B）釘住指數報酬率。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 70, "category": "共同基金", "type": "choice", "question": "假設一投資人所要求的投資績效欲與市場一樣好，應投資下列何種基金？", "options": [{"key": "A", "text": "區域型基金"}, {"key": "B", "text": "平衡型基金"}, {"key": "C", "text": "指數型基金"}, {"key": "D", "text": "收益型基金"}], "answerKey": "C", "answerText": "指數型基金", "explanation": "本題考的是「假設一投資人所要求的投資績效欲與市場一樣好，應投資下列何種基金」。題庫標示正解為（C）指數型基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 71, "category": "共同基金", "type": "choice", "question": "下列何種基金最能分散風險？", "options": [{"key": "A", "text": "單一地區指數基金"}, {"key": "B", "text": "成長型基金"}, {"key": "C", "text": "平衡型基金"}, {"key": "D", "text": "全球指數基金"}], "answerKey": "D", "answerText": "全球指數基金", "explanation": "本題考的是「下列何種基金最能分散風險」。題庫標示正解為（D）全球指數基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 72, "category": "共同基金", "type": "choice", "question": "開放型基金可以下列那種方式贖回", "options": [{"key": "A", "text": "淨值"}, {"key": "B", "text": "掛牌市價"}, {"key": "C", "text": "買進成本"}, {"key": "D", "text": "面額"}], "answerKey": "A", "answerText": "淨值", "explanation": "本題考的是「開放型基金可以下列那種方式贖回」。題庫標示正解為（A）淨值。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 73, "category": "共同基金", "type": "choice", "question": "證券投資信託基金所發行的有價證券稱為：", "options": [{"key": "A", "text": "認購權證"}, {"key": "B", "text": "存託憑證"}, {"key": "C", "text": "公司股票"}, {"key": "D", "text": "受益憑證"}], "answerKey": "D", "answerText": "受益憑證", "explanation": "本題考的是「證券投資信託基金所發行的有價證券稱為」。題庫標示正解為（D）受益憑證。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 74, "category": "共同基金", "type": "choice", "question": "定時定額投資方式的優點，在於規避何種風險？ A.選時風險；B.選股風險", "options": [{"key": "A", "text": "僅A.對"}, {"key": "B", "text": "僅B.對"}, {"key": "C", "text": "A.、B.皆對"}, {"key": "D", "text": "A.、B.皆錯"}], "answerKey": "A", "answerText": "僅A.對", "explanation": "本題考的是「定時定額投資方式的優點，在於規避何種風險？ A.選時風險；B.選股風險」。題庫標示正解為（A）僅A.對。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 75, "category": "共同基金", "type": "choice", "question": "有一在交易所上市之基金每單位淨資產價值(NAV)為15 元，而市場每單位交易價格為14 元，此現象稱該基金為：", "options": [{"key": "A", "text": "折價"}, {"key": "B", "text": "溢價"}, {"key": "C", "text": "平價"}, {"key": "D", "text": "價內"}], "answerKey": "A", "answerText": "折價", "explanation": "本題考的是「有一在交易所上市之基金每單位淨資產價值(NAV)為15 元，而市場每單位交易價格為14 元，此現象稱該基金為」。題庫標示正解為（A）折價。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 76, "category": "共同基金", "type": "choice", "question": "下列何者為債券型基金的投資標的", "options": [{"key": "A", "text": "公債"}, {"key": "B", "text": "期貨"}, {"key": "C", "text": "股票"}, {"key": "D", "text": "受益憑證"}], "answerKey": "A", "answerText": "公債", "explanation": "本題考的是「為債券型基金的投資標的」。題庫標示正解為（A）公債。\n記憶法：債券價格與市場利率多為反向；信用評等越低，通常要求殖利率越高。"}, {"id": 77, "category": "共同基金", "type": "choice", "question": "下列何種證券不在集中市場中交易？", "options": [{"key": "A", "text": "普通股"}, {"key": "B", "text": "特別股"}, {"key": "C", "text": "開放型共同基金"}, {"key": "D", "text": "封閉型共同基金"}], "answerKey": "C", "answerText": "開放型共同基金", "explanation": "本題考的是「下列何種證券不在集中市場中交易」。題庫標示正解為（C）開放型共同基金。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 78, "category": "共同基金", "type": "choice", "question": "投資人在決定利用共同基金進行投資前應先考慮之因素，不包括下列何者？", "options": [{"key": "A", "text": "風險承擔能力"}, {"key": "B", "text": "景氣變動狀況"}, {"key": "C", "text": "投資目標"}, {"key": "D", "text": "基金經理公司成立期間"}], "answerKey": "D", "answerText": "基金經理公司成立期間", "explanation": "本題考的是「投資人在決定利用共同基金進行投資前應先考慮之因素，不包括」。題庫標示正解為（D）基金經理公司成立期間。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 79, "category": "共同基金", "type": "choice", "question": "甲股票佔台灣證券交易所編製之股價指數比重較大，一定是因為甲股票之：", "options": [{"key": "A", "text": "股價較高"}, {"key": "B", "text": "股本較大"}, {"key": "C", "text": "盈餘較多"}, {"key": "D", "text": "市值較大"}], "answerKey": "D", "answerText": "市值較大", "explanation": "本題考的是「甲股票佔台灣證券交易所編製之股價指數比重較大，一定是因為甲股票之」。題庫標示正解為（D）市值較大。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 80, "category": "共同基金", "type": "choice", "question": "有關台灣50 指數的敘述，何者為非?", "options": [{"key": "A", "text": "包含50 檔成分股"}, {"key": "B", "text": "佔台股總市值約50%"}, {"key": "C", "text": "與台灣加權股價指數有高度相關性"}, {"key": "D", "text": "可做為指數期貨、指數選擇權的標的指數"}], "answerKey": "B", "answerText": "佔台股總市值約50%", "explanation": "本題考的是「有關台灣50 指數的敘述，何者為非」。題庫標示正解為（B）佔台股總市值約50%。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 81, "category": "共同基金", "type": "choice", "question": "目前臺灣掛牌交易之反向型ETF 倍數為可放空幾倍?", "options": [{"key": "A", "text": "1 倍"}, {"key": "B", "text": "2 倍"}, {"key": "C", "text": "3 倍"}, {"key": "D", "text": "1.5 倍"}], "answerKey": "A", "answerText": "1 倍", "explanation": "本題考的是「目前臺灣掛牌交易之反向型ETF 倍數為可放空幾倍」。題庫標示正解為（A）1 倍。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 82, "category": "共同基金", "type": "choice", "question": "2017 年起臺灣證券交易所開放投資人可辦理定期定額業務目前開放的定期定額標的，何者為非?", "options": [{"key": "A", "text": "原型ETF"}, {"key": "B", "text": "反向型ETF"}, {"key": "C", "text": "上市股票"}, {"key": "D", "text": "上櫃股票"}], "answerKey": "B", "answerText": "反向型ETF", "explanation": "本題考的是「2017 年起臺灣證券交易所開放投資人可辦理定期定額業務目前開放的定期定額標的，何者為非」。題庫標示正解為（B）反向型ETF。\n記憶法：基金重點常在分散風險、專業管理、淨資產價值 NAV，以及不同基金的風險屬性。"}, {"id": 83, "category": "債券問答", "type": "qa", "question": "依發行人來分類，債券有什麼種類？發行機構分別是？", "options": [], "answerKey": "", "answerText": "政府發行的債券：公債\n一般企業發行的債券：公司債\n金融業發行的債券：金融債", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n政府發行的債券：公債\n一般企業發行的債券：公司債\n金融業發行的債券：金融債"}, {"id": 84, "category": "債券問答", "type": "qa", "question": "債券的風險等級如何分類？ 何謂「投資級債券」？", "options": [], "answerKey": "", "answerText": "信用評等等級：AAA、AA、A、BBB、BB、B、CCC、CC、C、D / Aaa、Aa、A、Baa、Ba、B、Caa、Ca、C、D\nBBB 或 Baa 以上：投資級債券\nBB 或 Ba 以下：非投資級債券", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n信用評等等級：AAA、AA、A、BBB、BB、B、CCC、CC、C、D / Aaa、Aa、A、Baa、Ba、B、Caa、Ca、C、D\nBBB 或 Baa 以上：投資級債券\nBB 或 Ba 以下：非投資級債券"}, {"id": 85, "category": "共同基金問答", "type": "qa", "question": "共同基金依投資的金融工具可以分哪些種類？並標明它的風險等級可能是多少?", "options": [], "answerKey": "", "answerText": "貨幣市場型：RR1\n債券型：RR2～RR4\n高收益債：RR3～RR4\n平衡型：RR3～RR4\n股票型：RR4～RR5\n期貨型：RR5", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n貨幣市場型：RR1\n債券型：RR2～RR4\n高收益債：RR3～RR4\n平衡型：RR3～RR4\n股票型：RR4～RR5\n期貨型：RR5"}, {"id": 86, "category": "共同基金問答", "type": "qa", "question": "共同基金的風險等級", "options": [], "answerKey": "", "answerText": "共同基金風險等級共分五等：RR1～RR5\n數字愈大，風險愈高。", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n共同基金風險等級共分五等：RR1～RR5\n數字愈大，風險愈高。"}, {"id": 87, "category": "ETF問答", "type": "qa", "question": "說明ETF 是結合金融市場哪三種概念的新商品? 並說明其意涵", "options": [], "answerKey": "", "answerText": "基金：募集投資資金，投入相關的金融商品\n指數：有對應的指數，資金依指數的成分股及權重投入\n股票：在股票市場買賣 ETF", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n基金：募集投資資金，投入相關的金融商品\n指數：有對應的指數，資金依指數的成分股及權重投入\n股票：在股票市場買賣 ETF"}, {"id": 88, "category": "ETF問答", "type": "qa", "question": "ETF 有什麼種類? 編碼的原則?", "options": [], "answerKey": "", "answerText": "股票型：數字 5 碼（純數字）\n債券型：數字 5 碼 + B\n外匯型：數字 5 碼 + U\n期貨商品型：數字 5 碼 + U\n槓桿型：數字 5 碼 + L\n反向型：數字 5 碼 + R\n主動型：數字 5 碼 + A", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\n股票型：數字 5 碼（純數字）\n債券型：數字 5 碼 + B\n外匯型：數字 5 碼 + U\n期貨商品型：數字 5 碼 + U\n槓桿型：數字 5 碼 + L\n反向型：數字 5 碼 + R\n主動型：數字 5 碼 + A"}, {"id": 89, "category": "ETF問答", "type": "qa", "question": "ETF 和基金有什麼不同?", "options": [], "answerKey": "", "answerText": "ETF：\n管理方式：被動管理，追求與指數一致的報酬\n交易方式：交易時段內隨時交易\n投組變動頻率：低，除非指數成分股變動，否則投組內容固定\n投組透明度：高\n管理費用：低\n\n傳統共同基金：\n管理方式：積極管理，目的為打敗大盤\n交易方式：以每日收盤淨值定價及交易\n投組變動頻率：高，依照經理人判斷是否要更改投組內容\n投組透明度：低\n管理費用：高", "explanation": "這題是問答題，重點不是選項，而是要把關鍵字寫完整。作答時先寫核心答案，再補一句說明。\n\n核心重點：\nETF：\n管理方式：被動管理，追求與指數一致的報酬\n交易方式：交易時段內隨時交易\n投組變動頻率：低，除非指數成分股變動，否則投組內容固定\n投組透明度：高\n管理費用：低\n\n傳統共同基金：\n管理方式：積極管理，目的為打敗大盤\n交易方式：以每日收盤淨值定價及交易\n投組變動頻率：高，依照經理人判斷是否要更改投組內容\n投組透明度：低\n管理費用：高"}];
+const LS_KEY = 'finance_quiz_desktop_v1';
+let mode = 'practice';
+let randomized = false;
+
+const state = loadState();
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+
+function loadState(){
+  try{
+    return JSON.parse(localStorage.getItem(LS_KEY)) || {answers:{}, wrong:{}, fav:{}};
+  }catch(e){
+    return {answers:{}, wrong:{}, fav:{}};
+  }
+}
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function escapeHtml(s){
+  return String(s ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+}
+function normalize(s){ return String(s||'').toLowerCase().replace(/\s+/g,''); }
+function initCategories(){
+  const cats = [...new Set(QUESTION_DATA.map(q=>q.category))];
+  const sel = $('#categorySelect');
+  cats.forEach(cat=>{
+    const opt=document.createElement('option'); opt.value=cat; opt.textContent=cat; sel.appendChild(opt);
+  });
+}
+function currentList(){
+  const keyword = normalize($('#searchInput').value);
+  const cat = $('#categorySelect').value;
+  const type = $('#typeSelect').value;
+  const status = $('#statusSelect').value;
+  let arr = QUESTION_DATA.filter(q=>{
+    if(cat !== 'all' && q.category !== cat) return false;
+    if(type !== 'all' && q.type !== type) return false;
+    if(mode === 'wrong' && !state.wrong[q.id]) return false;
+    if(mode === 'fav' && !state.fav[q.id]) return false;
+    const rec = state.answers[q.id];
+    if(status === 'unanswered' && rec) return false;
+    if(status === 'correct' && (!rec || !rec.correct)) return false;
+    if(status === 'wrong' && (!rec || rec.correct)) return false;
+    if(keyword){
+      const hay = normalize([q.id,q.category,q.question,q.answerText,q.explanation,...q.options.map(o=>o.text)].join(' '));
+      if(!hay.includes(keyword)) return false;
+    }
+    return true;
+  });
+  if(randomized){
+    arr = [...arr].sort((a,b)=>{
+      const aa = Math.sin(a.id * 9999) % 1;
+      const bb = Math.sin(b.id * 9999) % 1;
+      return aa - bb;
+    });
+  }
+  return arr;
+}
+function render(){
+  $$('.tab').forEach(t=>t.classList.toggle('active', t.dataset.mode === mode));
+  const list = currentList();
+  const answeredCount = Object.keys(state.answers).length;
+  const correctCount = Object.values(state.answers).filter(x=>x.correct).length;
+  const wrongCount = Object.keys(state.wrong).length;
+  const favCount = Object.keys(state.fav).length;
+  $('#totalNum').textContent = list.length;
+  $('#answeredNum').textContent = answeredCount;
+  $('#correctNum').textContent = correctCount;
+  $('#wrongNum').textContent = wrongCount;
+  $('#favNum').textContent = favCount;
+  $('#progressFill').style.width = Math.round((answeredCount / QUESTION_DATA.filter(q=>q.type==='choice').length) * 100) + '%';
+  const notices = {
+    practice:'練習作答：選擇題點選答案後會直接判斷，答錯會顯示正確答案與解析。問答題不做選擇，直接看答案。',
+    answer:'直接看答案：全部答案與解析會直接展開。考前硬背模式，人類最後的傳統藝能。',
+    wrong:'錯題複習：只顯示你答錯過的題目。答對後可按「把已答對的移出錯題」。',
+    fav:'收藏題型：只顯示你按星號收藏的題目。'
+  };
+  $('#modeNotice').textContent = notices[mode];
+  const root = $('#list');
+  if(!list.length){
+    root.innerHTML = `<div class="empty">找不到符合條件的題目。這次不是 Google Sheets 的鍋，是篩選條件真的太嚴格了。</div>`;
+    return;
+  }
+  root.innerHTML = list.map(cardHtml).join('');
+  bindCards();
+}
+function cardHtml(q){
+  const rec = state.answers[q.id];
+  const isFav = !!state.fav[q.id];
+  const shouldShow = mode === 'answer' || q.type === 'qa' || !!rec;
+  const titleClass = rec ? (rec.correct ? 'ok' : 'bad') : '';
+  const answerTitle = rec ? (rec.correct ? '答對' : '答錯') : (q.type === 'qa' ? '問答題答案' : '答案');
+  const answerLine = q.type === 'choice'
+    ? `正確答案：${q.answerKey ? '（' + q.answerKey + '）' : ''}${q.answerText}`
+    : q.answerText;
+  const options = q.type === 'choice' ? `<div class="options">${q.options.map(o=>{
+    let cls='option-btn';
+    if(rec){
+      if(o.key === q.answerKey) cls += ' correct';
+      if(o.key === rec.selected && !rec.correct) cls += ' wrong';
+    }
+    const disabled = rec || mode === 'answer' ? 'disabled' : '';
+    return `<button class="${cls}" data-id="${q.id}" data-choice="${o.key}" ${disabled}><span class="option-key">${o.key}</span><span>${escapeHtml(o.text)}</span></button>`;
+  }).join('')}</div>` : '';
+  const qaAction = q.type === 'qa' ? '<button class="smallbtn" data-action="toggle">展開 / 收合答案</button>' : '';
+  return `<article class="card" id="q${q.id}" data-id="${q.id}">
+    <div class="card-head">
+      <div class="badges"><span class="badge">第 ${q.id} 題</span><span class="badge">${escapeHtml(q.category)}</span><span class="badge type">${q.type==='choice'?'選擇題':'問答題'}</span>${rec?`<span class="badge ${rec.correct?'ok':'bad'}">${rec.correct?'已答對':'答錯過'}</span>`:''}</div>
+      <button class="star ${isFav?'on':''}" title="收藏" data-action="fav">${isFav?'★':'☆'}</button>
+    </div>
+    <div class="q">${escapeHtml(q.question)}</div>
+    ${options}
+    <div class="answer-box ${shouldShow?'show':''}">
+      <div class="answer-title ${titleClass}">${answerTitle}</div>
+      <div class="answer-line">${escapeHtml(answerLine)}</div>
+      <div class="explain"><strong>解析</strong>\n${escapeHtml(q.explanation)}</div>
+    </div>
+    <div class="card-foot">
+      <button class="smallbtn" data-action="showAnswer">看答案 / 解析</button>
+      ${qaAction}
+      ${q.type==='choice'?'<button class="smallbtn warn" data-action="clearOne">清除此題紀錄</button>':''}
+    </div>
+  </article>`;
+}
+function bindCards(){
+  $$('.option-btn[data-choice]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = Number(btn.dataset.id);
+      const q = QUESTION_DATA.find(x=>x.id===id);
+      const selected = btn.dataset.choice;
+      const correct = selected === q.answerKey;
+      state.answers[id] = {selected, correct, time: Date.now()};
+      if(correct){ delete state.wrong[id]; } else { state.wrong[id] = true; }
+      saveState();
+      render();
+      setTimeout(()=>document.getElementById('q'+id)?.scrollIntoView({block:'center'}), 0);
+    });
+  });
+  $$('.card [data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const card = btn.closest('.card');
+      const id = Number(card.dataset.id);
+      const action = btn.dataset.action;
+      if(action === 'fav'){
+        state.fav[id] ? delete state.fav[id] : state.fav[id] = true;
+        saveState(); render();
+      }
+      if(action === 'showAnswer' || action === 'toggle'){
+        $('.answer-box', card).classList.toggle('show');
+      }
+      if(action === 'clearOne'){
+        delete state.answers[id]; delete state.wrong[id]; saveState(); render();
+      }
+    });
+  });
+}
+function expandAll(show=true){
+  $$('.answer-box').forEach(box=>box.classList.toggle('show', show));
+}
+function removeCorrectWrong(){
+  for(const [id, rec] of Object.entries(state.answers)){
+    if(rec.correct) delete state.wrong[id];
+  }
+  saveState(); render();
+}
+function resetAll(){
+  if(confirm('確定要清除所有作答、錯題、收藏紀錄？這會讓你的人生歸零，至少題庫這部分。')){
+    state.answers={}; state.wrong={}; state.fav={}; saveState(); render();
+  }
+}
+function initEvents(){
+  $$('.tab').forEach(t=>t.addEventListener('click',()=>{mode=t.dataset.mode; render(); window.scrollTo({top:0,behavior:'smooth'});}));
+  ['searchInput','categorySelect','typeSelect','statusSelect'].forEach(id=>$('#'+id).addEventListener('input',render));
+  $('#showAllAnswersBtn').addEventListener('click',()=>expandAll(true));
+  $('#hideAllAnswersBtn').addEventListener('click',()=>expandAll(false));
+  $('#removeCorrectWrongBtn').addEventListener('click',removeCorrectWrong);
+  $('#resetBtn').addEventListener('click',resetAll);
+  $('#shuffleBtn').addEventListener('click',()=>{randomized=!randomized; $('#shuffleBtn').classList.toggle('primary', randomized); render();});
+}
+initCategories();
+initEvents();
+render();
+</script>
+</body>
+</html>
